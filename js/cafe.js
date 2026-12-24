@@ -205,18 +205,38 @@ const Cafe = (() => {
     room.add(g);
   }
 
+  // Klassisk caféstol i mörk ek: alla delar sitter ihop (bakbenen fortsätter upp i ryggen)
   function makeChair(oak) {
     const g = new T.Group();
-    const add = (geo, x, y, z, rx = 0, ry = 0, rz = 0) => { const m = new T.Mesh(geo, oak); m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = true; m.receiveShadow = true; g.add(m); return m; };
-    add(new T.CylinderGeometry(0.21, 0.205, 0.035, 32), 0, 0.46, 0);
-    add(new T.TorusGeometry(0.205, 0.012, 8, 32), 0, 0.445, 0, Math.PI / 2);
-    [[0.15, 0.13], [-0.15, 0.13]].forEach(([x, z]) => add(new T.CylinderGeometry(0.016, 0.02, 0.46, 10), x * 1.05, 0.23, z * 1.05, 0.06, 0, -Math.sign(x) * 0.06));
-    [[0.14, -0.13], [-0.14, -0.13]].forEach(([x, z]) => add(new T.CylinderGeometry(0.016, 0.021, 0.92, 10), x, 0.45, z - 0.02, -0.09, 0, -Math.sign(x) * 0.04));
-    add(new T.TorusGeometry(0.16, 0.009, 8, 32), 0, 0.2, 0, Math.PI / 2);
-    const back1 = add(new T.TorusGeometry(0.15, 0.016, 8, 24, Math.PI), 0, 0.86, -0.06, Math.PI / 2, 0, Math.PI);
-    const back2 = add(new T.TorusGeometry(0.15, 0.012, 8, 24, Math.PI), 0, 0.66, -0.07, Math.PI / 2, 0, Math.PI);
-    back1.scale.set(1, 0.6, 1); back2.scale.set(1, 0.6, 1);
-    [-0.06, 0, 0.06].forEach(x => add(new T.CylinderGeometry(0.008, 0.008, 0.2, 6), x, 0.76, -0.152));
+    const add = (geo, x, y, z, parent = g, rx = 0) => { const m = new T.Mesh(geo, oak); m.position.set(x, y, z); m.rotation.x = rx; m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
+    const SEAT_Y = 0.46, LX = 0.18, FZ = 0.17, RZ = -0.18, L = 0.036;
+    // sits: rundad kvadrat med fasad kant
+    const s = new T.Shape(), w = 0.21, r = 0.05;
+    s.moveTo(-w + r, -w); s.lineTo(w - r, -w); s.quadraticCurveTo(w, -w, w, -w + r); s.lineTo(w, w - r); s.quadraticCurveTo(w, w, w - r, w);
+    s.lineTo(-w + r, w); s.quadraticCurveTo(-w, w, -w, w - r); s.lineTo(-w, -w + r); s.quadraticCurveTo(-w, -w, -w + r, -w);
+    const seatGeo = new T.ExtrudeGeometry(s, { depth: 0.028, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.008, bevelSegments: 2, curveSegments: 6 });
+    seatGeo.rotateX(-Math.PI / 2);
+    add(seatGeo, 0, SEAT_Y - 0.036, 0);
+    // sarg under sitsen
+    add(new T.BoxGeometry(LX * 2, 0.06, 0.022), 0, SEAT_Y - 0.07, FZ);
+    add(new T.BoxGeometry(LX * 2, 0.06, 0.022), 0, SEAT_Y - 0.07, RZ);
+    add(new T.BoxGeometry(0.022, 0.06, FZ - RZ), LX, SEAT_Y - 0.07, (FZ + RZ) / 2);
+    add(new T.BoxGeometry(0.022, 0.06, FZ - RZ), -LX, SEAT_Y - 0.07, (FZ + RZ) / 2);
+    // ben (lätt avsmalnande)
+    const legGeo = new T.CylinderGeometry(L * 0.62, L * 0.5, SEAT_Y - 0.03, 4, 1); legGeo.rotateY(Math.PI / 4);
+    [[LX, FZ], [-LX, FZ], [LX, RZ], [-LX, RZ]].forEach(([x, z]) => add(legGeo, x, (SEAT_Y - 0.03) / 2, z));
+    // stag mellan benen
+    add(new T.BoxGeometry(0.018, 0.022, FZ - RZ), LX, 0.15, (FZ + RZ) / 2);
+    add(new T.BoxGeometry(0.018, 0.022, FZ - RZ), -LX, 0.15, (FZ + RZ) / 2);
+    add(new T.BoxGeometry(LX * 2, 0.022, 0.018), 0, 0.2, FZ);
+    // rygg: bakbenen fortsätter uppåt, lutad bakåt, med överstycke, mittregel och spjälor
+    const back = new T.Group(); back.position.set(0, SEAT_Y - 0.06, RZ); back.rotation.x = -0.13; g.add(back);
+    const postGeo = new T.BoxGeometry(L * 0.92, 0.52, L * 0.92);
+    add(postGeo, LX, 0.26, 0, back); add(postGeo, -LX, 0.26, 0, back);
+    const crest = new T.BoxGeometry(LX * 2 + L, 0.085, 0.026);
+    add(crest, 0, 0.47, 0, back);
+    add(new T.BoxGeometry(LX * 2, 0.035, 0.022), 0, 0.2, 0, back);
+    [-0.09, 0, 0.09].forEach(x => add(new T.BoxGeometry(0.03, 0.235, 0.016), x, 0.32, 0, back));
     return g;
   }
 
@@ -329,7 +349,7 @@ const Cafe = (() => {
     const oakTex = tex(oakTexture(), 1, 1);
     const mats = {
       oak: new T.MeshStandardMaterial({ map: oakTex, roughness: 0.42, metalness: 0.02 }),
-      chairOak: new T.MeshStandardMaterial({ color: 0xb98450, roughness: 0.5 }),
+      chairOak: new T.MeshStandardMaterial({ map: tex(oakTexture(), 0.6, 0.6), color: 0x3f3128, roughness: 0.42 }),
       wall: new T.MeshStandardMaterial({ color: 0xe2d6bf, roughness: 0.92 }),
       panel: new T.MeshStandardMaterial({ color: 0x2c4238, roughness: 0.6 }),
       trim: new T.MeshStandardMaterial({ color: 0x2a3b33, roughness: 0.5 }),
@@ -372,7 +392,7 @@ const Cafe = (() => {
     [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(([sx, sz]) => box(0.06, TABLE_H - 0.045, 0.06, mats.oak, sx * 0.43, (TABLE_H - 0.045) / 2, sz * 0.43));
 
     // tre stolar
-    [[0, 0.74, Math.PI + 0.08], [0.76, 0.05, -Math.PI / 2 - 0.12], [0.08, -0.72, 0.05]].forEach(([x, z, r]) => {
+    [[0, 0.72, Math.PI + 0.06], [0.74, 0.05, -Math.PI / 2 - 0.08], [0.08, -0.68, 0.04]].forEach(([x, z, r]) => {
       const ch = makeChair(mats.chairOak); ch.position.set(x, 0, z); ch.rotation.y = r; room.add(ch);
     });
 
