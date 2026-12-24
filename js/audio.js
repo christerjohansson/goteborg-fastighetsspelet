@@ -2,9 +2,34 @@
 'use strict';
 
 const Sound = (() => {
-  let ctx = null, master = null, enabled = true, noiseBuf = null;
+  let ctx = null, master = null, enabled = true, noiseBuf = null, lastBell = -999;
+  // Spårvagnsljudet spelas med ett <audio>-element så att det fungerar även när spelet öppnas direkt som fil
+  const BELL_SRC = 'assets/sounds/sparvagn-pling.mp3';
+  let bellAudio = null, bellFailed = false;
+  function loadBell() {
+    if (bellAudio || bellFailed) return;
+    try {
+      bellAudio = new Audio(BELL_SRC);
+      bellAudio.preload = 'auto';
+      bellAudio.addEventListener('error', () => { bellFailed = true; });
+      bellAudio.load();
+    } catch (e) { bellFailed = true; }
+  }
+  function playBellFile() {
+    loadBell();
+    if (bellFailed || !bellAudio) return false;
+    try {
+      const a = bellAudio.cloneNode();
+      a.volume = 0.35;
+      const p = a.play();
+      if (p && p.catch) p.catch(() => {});
+      return true;
+    } catch (e) { return false; }
+  }
+  function synthBell() { tone(1760, 0.9, 'sine', 0.045); tone(2637, 0.6, 'sine', 0.018); tone(880, 0.7, 'triangle', 0.015); }
 
   function init() {
+    loadBell();
     if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
     try {
       ctx = new (window.AudioContext || window.webkitAudioContext)();
@@ -59,7 +84,14 @@ const Sound = (() => {
     card() { noise(0.35, 0.18, 0, 1200, 0.6); tone(700, 0.25, 'sine', 0.06, 0.05, 1400); },
     jail() { tone(330, 0.35, 'sawtooth', 0.09, 0, 140); tone(220, 0.5, 'sawtooth', 0.09, 0.3, 90); noise(0.2, 0.15, 0.55, 400, 1); },
     build() { noise(0.05, 0.25, 0, 900, 2); tone(260, 0.07, 'square', 0.08); tone(390, 0.09, 'square', 0.08, 0.08); },
-    tramBell() { [0, 0.28].forEach(w => { tone(1760, 0.7, 'sine', 0.05, w); tone(2637, 0.5, 'sine', 0.025, w); tone(880, 0.6, 'triangle', 0.02, w); }); },
+    // spårvagnsklockan (mp3) – högst en gång per 45 sekunder
+    tramBell() {
+      if (!enabled) return;
+      const now = performance.now() / 1000;
+      if (now - lastBell < 45) return;
+      lastBell = now;
+      playBellFile() || synthBell();
+    },
     click() { tone(1000, 0.035, 'sine', 0.08); },
     bad() { tone(200, 0.3, 'sawtooth', 0.08, 0, 120); },
     go() { [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.16, 'triangle', 0.15, i * 0.06)); },
