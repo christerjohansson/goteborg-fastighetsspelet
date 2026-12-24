@@ -561,7 +561,7 @@ const Cafe = (() => {
       if (tr.wait > 0) { tr.wait -= dt; return; }
       tr.x += tr.dir * tr.speed * dt;
       tr.mesh.position.x = tr.x;
-      if (!tr.rang && Math.abs(tr.x - 1.5) < 10) { tr.rang = true; if (Sound.tramBell) Sound.tramBell(); }
+      if (!tr.rang && Math.abs(tr.x - 1.5) < 10) { tr.rang = true; if (Math.random() < 0.15 && Sound.tramBell) Sound.tramBell(); }
       if ((tr.dir > 0 && tr.x > 110) || (tr.dir < 0 && tr.x < -80)) {
         tr.x = tr.dir > 0 ? -80 : 110; tr.wait = 6 + Math.random() * 14; tr.rang = false; tr.speed = 7 + Math.random() * 2;
       }

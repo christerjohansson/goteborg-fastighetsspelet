@@ -1267,7 +1267,7 @@ const Scene3D = (() => {
     addTram([makeClassicCar(true, false, '11 SALTHOLMEN'), makeClassicCar(false, true, '11 SALTHOLMEN')], tracks[1], 20 + tracks[1].P * 0.5, -1.45, 1.62);
     tramParts = trams.flatMap(t => t.parts);
   }
-  let bellTimer = 12;
+  let bellTimer = 60 + Math.random() * 90;
   function updateTram(dt) {
     trams.forEach(t => {
       t.s += dt * t.speed;
@@ -1279,7 +1279,7 @@ const Scene3D = (() => {
       });
     });
     bellTimer -= dt;
-    if (bellTimer < 0) { bellTimer = 18 + Math.random() * 25; Sound.tramBell && Sound.tramBell(); }
+    if (bellTimer < 0) { bellTimer = 70 + Math.random() * 110; if (Math.random() < 0.5 && Sound.tramBell) Sound.tramBell(); }
   }
 
   // --- måsar ---
