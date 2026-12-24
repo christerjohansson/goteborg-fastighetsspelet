@@ -957,39 +957,35 @@ const Scene3D = (() => {
     renderer.setSize(el.clientWidth, el.clientHeight);
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.92;
+    renderer.toneMappingExposure = 0.85;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     el.appendChild(renderer.domElement);
 
     scene = new THREE.Scene();
-    scene.background = new THREE.Color('#0a1520');
-    scene.fog = new THREE.Fog('#0a1520', 45, 95);
+    scene.background = new THREE.Color('#cfe2ee');
+    scene.fog = new THREE.Fog('#cfe2ee', 900, 4200);
     envTex = buildEnv(renderer);
     scene.environment = envTex;
 
-    camera = new THREE.PerspectiveCamera(42, el.clientWidth / el.clientHeight, 0.1, 300);
+    camera = new THREE.PerspectiveCamera(42, el.clientWidth / el.clientHeight, 0.3, 9000);
     clock = new THREE.Clock();
     glowTex = glowTexture('rect');
     glowTex2 = glowTexture('radial');
 
-    // ljus
-    scene.add(new THREE.HemisphereLight(0xdfeeff, 0x2a1c10, 0.35));
-    const sun = new THREE.DirectionalLight(0xfff0d6, 0.95);
-    sun.position.set(14, 28, 12);
+    // ljus: dagsljus genom fönstren + varm caféstämning
+    scene.add(new THREE.HemisphereLight(0xe4efff, 0x3a2a1a, 0.3));
+    const sun = new THREE.DirectionalLight(0xfff0d8, 1.2);
+    sun.position.set(-24, 85, -121);
     sun.castShadow = true;
     sun.shadow.mapSize.set(2048, 2048);
-    const sc = sun.shadow.camera; sc.left = -19; sc.right = 19; sc.top = 19; sc.bottom = -19; sc.near = 5; sc.far = 70;
-    sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
+    const sc = sun.shadow.camera; sc.left = -48; sc.right = 48; sc.top = 48; sc.bottom = -48; sc.near = 20; sc.far = 320;
+    sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
     scene.add(sun);
-    const rim = new THREE.DirectionalLight(0x7fb2ff, 0.35); rim.position.set(-20, 12, -18); scene.add(rim);
+    const fill = new THREE.DirectionalLight(0xffd8a8, 0.28); fill.position.set(30, 25, 40); scene.add(fill);
 
-    // bord
-    const table = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.MeshStandardMaterial({ map: woodTexture(), roughness: 0.55, metalness: 0.05 }));
-    table.rotation.x = -Math.PI / 2; table.receiveShadow = true; scene.add(table);
-    // mjukt ljus på bordet runt brädet
-    const pool = new THREE.Mesh(new THREE.PlaneGeometry(70, 70), new THREE.MeshBasicMaterial({ map: glowTex2, color: 0xffc98a, transparent: true, opacity: 0.16, blending: THREE.AdditiveBlending, depthWrite: false }));
-    pool.rotation.x = -Math.PI / 2; pool.position.y = 0.01; scene.add(pool);
+    // café: ekbord, stolar, fönster och gatan utanför
+    Cafe.build(scene);
 
     // sockel + bräde
     const plinth = new THREE.Mesh(new THREE.BoxGeometry(B + 1.1, PLINTH_H, B + 1.1), new THREE.MeshStandardMaterial({ color: 0x14283b, metalness: 0.3, roughness: 0.45 }));
@@ -1304,8 +1300,8 @@ const Scene3D = (() => {
       const mr = new THREE.Mesh(wg, grey); mr.scale.x = -1; mr.castShadow = true; wr.add(mr);
       wl.position.x = 0.1; wr.position.x = -0.1;
       g.add(wl, wr);
-      g.scale.setScalar(0.8);
-      g.userData = { wl, wr, r: 13 + Math.random() * 8, h: 9 + Math.random() * 4, w: (0.12 + Math.random() * 0.12) * (k % 2 ? 1 : -1), a: Math.random() * Math.PI * 2, ph: Math.random() * 10 };
+      g.scale.setScalar(22);
+      g.userData = { wl, wr, cx: 250, cz: -750, r: 300 + Math.random() * 400, h: 380 + Math.random() * 300, w: (0.05 + Math.random() * 0.05) * (k % 2 ? 1 : -1), a: Math.random() * Math.PI * 2, ph: Math.random() * 10 };
       scene.add(g);
       gulls.push(g);
     }
@@ -1314,8 +1310,8 @@ const Scene3D = (() => {
     gulls.forEach(g => {
       const u = g.userData;
       u.a += u.w * dt;
-      const x = Math.cos(u.a) * u.r, z = Math.sin(u.a) * u.r;
-      const y = u.h + Math.sin(t * 0.7 + u.ph) * 0.6;
+      const x = u.cx + Math.cos(u.a) * u.r, z = u.cz + Math.sin(u.a) * u.r;
+      const y = u.h + Math.sin(t * 0.7 + u.ph) * 15;
       g.position.set(x, y, z);
       const dx = -Math.sin(u.a) * Math.sign(u.w), dz = Math.cos(u.a) * Math.sign(u.w);
       g.rotation.set(0, Math.atan2(dx, dz), -Math.sign(u.w) * 0.25);
@@ -1622,15 +1618,25 @@ const Scene3D = (() => {
   function setAuto(v) { autoCam = v; if (v) userCamUntil = 0; }
   function setAttract(v) { attract = v; if (!v) { goal.radius = 31; goal.phi = 0.8; } }
 
+  let attractT = 0;
   function updateCamera(dt) {
-    if (attract) { goal.theta += dt * 0.07; goal.target.set(0, 0, 0); goal.radius = 27; goal.phi = 0.92; }
+    if (attract) { attractT += dt; goal.theta = 0.8 + Math.sin(attractT * 0.08) * 0.22; goal.target.set(-6, 6, -10); goal.radius = 85; goal.phi = 1.18; }
     const k = 1 - Math.exp(-dt * 2.6);
     cam.target.lerp(goal.target, k);
     cam.theta += (goal.theta - cam.theta) * k;
     cam.phi += (goal.phi - cam.phi) * k;
     cam.radius += (goal.radius - cam.radius) * k;
-    const sp = Math.sin(cam.phi);
-    camera.position.set(cam.target.x + cam.radius * sp * Math.sin(cam.theta), cam.target.y + cam.radius * Math.cos(cam.phi), cam.target.z + cam.radius * sp * Math.cos(cam.theta));
+    // håll kameran inne i caféet (inte genom väggarna)
+    let phi = cam.phi;
+    const bnd = Cafe.bounds, sx = Math.sin(cam.theta), cz = Math.cos(cam.theta);
+    let hmax = Infinity;
+    if (sx < -1e-3) hmax = Math.min(hmax, (cam.target.x - bnd.minX) / -sx);
+    if (cz < -1e-3) hmax = Math.min(hmax, (cam.target.z - bnd.minZ) / -cz);
+    if (sx > 1e-3) hmax = Math.min(hmax, (bnd.maxX - cam.target.x) / sx);
+    if (cz > 1e-3) hmax = Math.min(hmax, (bnd.maxZ - cam.target.z) / cz);
+    if (cam.radius * Math.sin(phi) > hmax) phi = Math.asin(clamp(hmax / cam.radius, 0, 1));
+    const sp = Math.sin(phi);
+    camera.position.set(cam.target.x + cam.radius * sp * sx, cam.target.y + cam.radius * Math.cos(phi), cam.target.z + cam.radius * sp * cz);
     if (camShake > 0.0005) { camera.position.x += (Math.random() - 0.5) * camShake; camera.position.y += (Math.random() - 0.5) * camShake; camShake *= Math.exp(-dt * 14); }
     camera.lookAt(cam.target);
   }
@@ -1668,7 +1674,7 @@ const Scene3D = (() => {
         goal.target.x = clamp(goal.target.x, -14, 14); goal.target.z = clamp(goal.target.z, -14, 14);
       } else {
         goal.theta -= dx * 0.0055;
-        goal.phi = clamp(goal.phi - dy * 0.004, 0.22, 1.38);
+        goal.phi = clamp(goal.phi - dy * 0.004, 0.22, 1.45);
       }
     });
     const up = e => {
@@ -1684,7 +1690,7 @@ const Scene3D = (() => {
     el.addEventListener('wheel', e => {
       e.preventDefault();
       userCamUntil = performance.now() + 7000;
-      goal.radius = clamp(goal.radius * Math.exp(e.deltaY * 0.001), 8, 55);
+      goal.radius = clamp(goal.radius * Math.exp(e.deltaY * 0.001), 8, 70);
     }, { passive: false });
   }
   function pick(e) {
@@ -1751,6 +1757,7 @@ const Scene3D = (() => {
     updateBulbs(t);
     updateTram(dt);
     updateGulls(dt, t);
+    Cafe.update(dt, t, camera);
     updateMotes(dt, t);
     updateCamera(dt);
     if (!paused) renderer.render(scene, camera);

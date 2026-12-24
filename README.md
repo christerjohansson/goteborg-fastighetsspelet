@@ -13,6 +13,9 @@ Dubbelklicka på `index.html` (Chrome, Edge eller Firefox). Ingen installation e
 - Köp, auktion, hyra, hus och hotell, pantsättning, byteshandel, fängelse, Chans och Allmänning
 - Spelet sparas automatiskt i webbläsaren i början av varje tur
 
+## Miljö
+Spelet står på ett ekbord i hörnet av Café Spårvagnen, med tre stolar runt bordet och tre stora fönster mot gatan. Utanför går folk förbi och blåvita spårvagnar passerar.
+
 ## Kontroller
 - Dra: rotera kameran · Högerklick/Shift-dra: panorera · Scroll: zooma
 - Mellanslag/Enter: slå tärningarna eller bekräfta
