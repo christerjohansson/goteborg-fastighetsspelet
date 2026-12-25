@@ -1,0 +1,91 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,800&family=Inter:wght@600&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:transparent}svg{display:block}</style></head><body>
+<svg id="b" width="1600" height="440" viewBox="0 0 1600 440" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <radialGradient id="bg" cx="50%" cy="45%" r="75%"><stop offset="0" stop-color="#1c4670"/><stop offset=".6" stop-color="#12304d"/><stop offset="1" stop-color="#0a1b2c"/></radialGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3cf"/><stop offset=".45" stop-color="#f0c56a"/><stop offset=".55" stop-color="#d9a347"/><stop offset="1" stop-color="#a8792e"/></linearGradient>
+  <linearGradient id="ribbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a8a80"/><stop offset="1" stop-color="#1b5e58"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#e2a24a"/></linearGradient>
+  <path id="arc" d="M 515 262 Q 800 132 1085 262"/>
+  <pattern id="waves" width="60" height="24" patternUnits="userSpaceOnUse"><path d="M0 12 Q15 4 30 12 T60 12" fill="none" stroke="rgba(255,255,255,.035)" stroke-width="2"/></pattern>
+  <filter id="soft" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<rect width="1600" height="440" rx="26" fill="url(#bg)"/>
+<rect width="1600" height="440" rx="26" fill="url(#waves)"/>
+<g id="stripTop"></g><g id="stripBottom"></g>
+<rect x="14" y="14" width="1572" height="412" rx="18" fill="none" stroke="#d8b05a" stroke-width="4"/>
+<rect x="24" y="24" width="1552" height="392" rx="12" fill="none" stroke="#d8b05a" stroke-width="1.2" opacity=".7"/>
+
+<!-- spårvagn -->
+<g transform="translate(62 190) scale(0.84)" filter="url(#soft)">
+  <line x1="-20" y1="196" x2="390" y2="196" stroke="#c9ced4" stroke-width="5"/>
+  <line x1="210" y1="0" x2="250" y2="-34" stroke="#d8b05a" stroke-width="5"/><line x1="290" y1="0" x2="250" y2="-34" stroke="#d8b05a" stroke-width="5"/>
+  <line x1="215" y1="-34" x2="290" y2="-34" stroke="#d8b05a" stroke-width="5"/>
+  <line x1="-40" y1="-44" x2="420" y2="-44" stroke="#d8b05a" stroke-width="2" opacity=".6"/>
+  <rect x="0" y="0" width="370" height="176" rx="38" fill="#f4eee0"/>
+  <path d="M0 106 H370 V138 Q370 176 332 176 H38 Q0 176 0 138 Z" fill="#2c6fc4"/>
+  <rect x="0" y="100" width="370" height="10" fill="#1d4f91"/>
+  <g fill="url(#glass)">
+    <rect x="22" y="28" width="54" height="58" rx="10"/><rect x="88" y="28" width="54" height="58" rx="6"/><rect x="154" y="28" width="54" height="58" rx="6"/><rect x="220" y="28" width="54" height="58" rx="6"/><rect x="286" y="28" width="62" height="58" rx="12"/>
+  </g>
+  <rect x="272" y="8" width="84" height="16" rx="3" fill="#111"/>
+  <text x="314" y="21" text-anchor="middle" font-family="Oswald" font-weight="600" font-size="13" fill="#ffb21a" letter-spacing="1">2 MÖLNDAL</text>
+  <circle cx="350" cy="140" r="9" fill="#fff6d0"/><circle cx="350" cy="140" r="16" fill="#ffe38a" opacity=".35"/>
+  <g fill="#1a1f26"><circle cx="70" cy="184" r="14"/><circle cx="110" cy="184" r="14"/><circle cx="260" cy="184" r="14"/><circle cx="300" cy="184" r="14"/></g>
+</g>
+
+<!-- tärningar, hus och mynt -->
+<g transform="translate(1236 168) scale(0.9)" filter="url(#soft)">
+  <g transform="translate(0 86)">
+    <polygon points="0,30 52,0 104,30 52,60" fill="#ffffff"/><polygon points="0,30 52,60 52,122 0,92" fill="#e7e3d8"/><polygon points="104,30 52,60 52,122 104,92" fill="#d4cfc2"/>
+    <circle cx="52" cy="30" r="8" fill="#c62828"/>
+    <g fill="#1b1f24"><circle cx="14" cy="56" r="5"/><circle cx="26" cy="76" r="5"/><circle cx="38" cy="96" r="5"/><circle cx="66" cy="70" r="5"/><circle cx="90" cy="56" r="5"/><circle cx="66" cy="96" r="5"/><circle cx="90" cy="82" r="5"/></g>
+  </g>
+  <g transform="translate(122 112) rotate(12)">
+    <polygon points="0,26 46,0 92,26 46,52" fill="#ffffff"/><polygon points="0,26 46,52 46,106 0,80" fill="#e7e3d8"/><polygon points="92,26 46,52 46,106 92,80" fill="#d4cfc2"/>
+    <g fill="#1b1f24"><circle cx="30" cy="20" r="5"/><circle cx="62" cy="32" r="5"/><circle cx="14" cy="50" r="4.5"/><circle cx="32" cy="82" r="4.5"/><circle cx="60" cy="60" r="4.5"/><circle cx="78" cy="72" r="4.5"/></g>
+  </g>
+  <g transform="translate(14 0)">
+    <path d="M0 40 L22 18 L44 40 V70 H0 Z" fill="#2f9e44"/><path d="M-4 42 L22 14 L48 42" fill="none" stroke="#1d6e2e" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M60 40 L82 18 L104 40 V70 H60 Z" fill="#2f9e44"/><path d="M56 42 L82 14 L108 42" fill="none" stroke="#1d6e2e" stroke-width="7" stroke-linejoin="round"/>
+    <rect x="122" y="20" width="110" height="50" rx="4" fill="#d62828"/><path d="M116 24 L177 0 L238 24" fill="#8e1616"/>
+    <g fill="#ffe7a0"><rect x="134" y="34" width="14" height="12"/><rect x="158" y="34" width="14" height="12"/><rect x="182" y="34" width="14" height="12"/><rect x="206" y="34" width="14" height="12"/></g>
+  </g>
+  <g transform="translate(236 124)">
+    <ellipse cx="40" cy="70" rx="36" ry="11" fill="#b8862c"/>
+    <g fill="#f2c14e" stroke="#a7781f" stroke-width="2"><ellipse cx="40" cy="62" rx="36" ry="11"/><ellipse cx="40" cy="52" rx="36" ry="11"/><ellipse cx="40" cy="42" rx="36" ry="11"/><ellipse cx="40" cy="32" rx="36" ry="11"/></g>
+    <text x="40" y="37" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="12" fill="#8a6216">KR</text>
+  </g>
+</g>
+
+<!-- sigill -->
+<g transform="translate(1176 104) rotate(-12)">
+  <circle r="50" fill="#c8322f"/><circle r="44" fill="none" stroke="#f6dc9f" stroke-width="2" stroke-dasharray="4 4"/>
+  <text y="-8" text-anchor="middle" font-family="Oswald" font-weight="600" font-size="15" fill="#f6dc9f" letter-spacing="2">SEDAN</text>
+  <text y="20" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="30" fill="#fff3cf">1621</text>
+</g>
+
+<!-- titel i båge -->
+<g font-family="Oswald" font-weight="700" font-size="134" letter-spacing="9">
+  <text fill="#071422" transform="translate(0 12)"><textPath href="#arc" startOffset="50%" text-anchor="middle">GÖTEBORG</textPath></text>
+  <text fill="#0b1d2e" transform="translate(0 8)"><textPath href="#arc" startOffset="50%" text-anchor="middle">GÖTEBORG</textPath></text>
+  <text fill="#5a3f14" transform="translate(0 4)"><textPath href="#arc" startOffset="50%" text-anchor="middle">GÖTEBORG</textPath></text>
+  <text fill="url(#gold)" stroke="#fff6dc" stroke-width="1.5"><textPath href="#arc" startOffset="50%" text-anchor="middle">GÖTEBORG</textPath></text>
+</g>
+
+<!-- band -->
+<g filter="url(#soft)">
+  <polygon points="520,292 560,280 560,340 520,352 538,322" fill="#16514c"/>
+  <polygon points="1080,292 1040,280 1040,340 1080,352 1062,322" fill="#16514c"/>
+  <rect x="560" y="272" width="480" height="68" rx="4" fill="url(#ribbon)"/>
+  <rect x="560" y="278" width="480" height="56" fill="none" stroke="#f6dc9f" stroke-width="1.5" opacity=".7"/>
+  <text x="800" y="318" text-anchor="middle" font-family="Fraunces" font-style="italic" font-weight="800" font-size="38" fill="#fdf3dc" letter-spacing="3">Fastighetsspelet</text>
+</g>
+<text x="800" y="368" text-anchor="middle" font-family="Inter" font-weight="600" font-size="19" fill="#cfdbe7" letter-spacing="2.5">KÖP AVENYN  ·  BYGG PÅ HAGA  ·  TA SPÅRVAGNEN TILL RIKEDOM</text>
+</svg>
+<script>
+const cols=['#8a4b2a','#8fd3f4','#d6338f','#f08a24','#d62828','#f2cb05','#1f9d55','#1d4ea0'];
+function strip(id,y,flip){const g=document.getElementById(id);let s='';const x0=40,n=38,w=(1600-2*x0)/n,H=24;for(let i=0;i<n;i++){const x=x0+i*w;const c=cols[Math.floor(i/5)%8];const band=`<rect x="${x+1.5}" y="${flip?y+H-7:y}" width="${w-3}" height="7" fill="${c}"/>`;s+=`<rect x="${x+1.5}" y="${y}" width="${w-3}" height="${H}" rx="2" fill="#f6f1e2" opacity=".92"/>`+band;}g.innerHTML=s;}
+strip('stripTop',38,false);strip('stripBottom',386,true);
+</script>
+</body></html>

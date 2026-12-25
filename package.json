@@ -1,0 +1,14 @@
+{
+  "name": "goteborg-fastighetsspelet",
+  "version": "1.0.1",
+  "private": true,
+  "description": "Ett fastighetsspel i 3D som utspelar sig i Göteborg – spelas direkt i webbläsaren.",
+  "scripts": {
+    "check": "node tests/check.mjs",
+    "smoke": "node tests/smoke-test.mjs",
+    "test": "npm run check && npm run smoke"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
