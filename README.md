@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/DITT-KONTO/goteborg-fastighetsspelet/actions/workflows/ci.yml"><img src="https://github.com/DITT-KONTO/goteborg-fastighetsspelet/actions/workflows/ci.yml/badge.svg?branch=main" alt="Bygg och test"></a>
-  <a href="https://github.com/DITT-KONTO/goteborg-fastighetsspelet/tags"><img src="https://img.shields.io/github/v/tag/DITT-KONTO/goteborg-fastighetsspelet?label=version&color=d8b05a" alt="Version"></a>
+  <a href="https://github.com/christerjohansson/goteborg-fastighetsspelet/actions/workflows/ci.yml"><img src="https://github.com/christerjohansson/goteborg-fastighetsspelet/actions/workflows/ci.yml/badge.svg?branch=main" alt="Bygg och test"></a>
+  <a href="https://github.com/christerjohansson/goteborg-fastighetsspelet/tags"><img src="https://img.shields.io/github/v/tag/christerjohansson/goteborg-fastighetsspelet?label=version&color=d8b05a" alt="Version"></a>
   <img src="https://img.shields.io/badge/three.js-r149-049ef4?logo=threedotjs&logoColor=white" alt="Three.js r149">
   <img src="https://img.shields.io/badge/spela%20i-webbl%C3%A4saren-2bb673" alt="Spela i webbläsaren">
   <img src="https://img.shields.io/badge/spelare-2%E2%80%936-9b5de5" alt="2–6 spelare">
