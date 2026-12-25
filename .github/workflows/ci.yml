@@ -1,0 +1,24 @@
+name: Bygg och test
+
+on:
+  push:
+    branches: [main, development]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Kontrollera syntax och filer
+        run: npm run check
+      - name: Röktest i headless Chrome
+        run: npm run smoke
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
