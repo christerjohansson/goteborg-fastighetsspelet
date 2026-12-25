@@ -2,7 +2,7 @@
 
 Alla märkbara ändringar i spelet. Versionsnumren följer taggarna i git (`v1.0.0`, `v1.0.1` …).
 
-## [Ej släppt]
+## [1.0.2] – 2026-12-25
 
 ### Tillagt
 - README på svenska och engelska med banner, skärmdumpar och badges
